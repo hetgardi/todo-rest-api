@@ -1,0 +1,15 @@
+import connectDb from "./db/index.js";
+import dotenv from "dotenv";
+import { app } from "./app.js";
+
+dotenv.config();
+
+connectDb()
+  .then(() => {
+    app.listen(process.env.PORT || 8000, () => {
+      console.log(`Server is running on port ${process.env.PORT || 8000}`);
+    });
+  })
+  .catch((error) => {
+    console.log("Server can't start due to database connection", error);
+  });
